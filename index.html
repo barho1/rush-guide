@@ -750,6 +750,57 @@
     .era-number { font-size: 2rem; }
   }
 
+  /* ─── COVER ART ─── */
+  .album-cover-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0 4px;
+  }
+  .album-cover {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.6), 0 0 0 1px rgba(192,57,43,0.15);
+    border-radius: 1px;
+    display: block;
+    background: var(--dark3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .album-cover:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.8), 0 0 0 1px rgba(192,57,43,0.4);
+  }
+  .album-cover-placeholder {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, var(--dark3), var(--dark4));
+    border: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .album-cover-placeholder svg {
+    width: 32px; height: 32px;
+    opacity: 0.3;
+  }
+
+  /* Larger cover in expanded view */
+  .album-body .album-cover { width: 140px; height: 140px; }
+
+  @media (max-width: 599px) {
+    .album-cover, .album-cover-placeholder { width: 130px; height: 130px; }
+    .album-body .album-cover { width: 110px; height: 110px; }
+  }
+
   /* ─── SCROLL REVEAL ─── */
   .reveal {
     opacity: 0;
@@ -867,7 +918,7 @@
     <div class="albums-grid">
 
       <!-- RUSH S/T -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="ea47459b-a69e-3c15-8781-77227a78e1db">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1974 &nbsp;·&nbsp; Album No. 1</div>
@@ -908,7 +959,7 @@
       </div>
 
       <!-- FLY BY NIGHT -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="0c6e24c8-3cc8-3b35-93c5-1fdf6c5641b6">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1975 &nbsp;·&nbsp; Album No. 2</div>
@@ -949,7 +1000,7 @@
       </div>
 
       <!-- CARESS OF STEEL -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="69b8a2d0-8ef2-3b94-b020-d3e8c37a6b03">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1975 &nbsp;·&nbsp; Album No. 3</div>
@@ -1006,7 +1057,7 @@
     <div class="albums-grid">
 
       <!-- 2112 -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="9243ac59-9390-37e1-abee-fcf31fb8035f">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1976 &nbsp;·&nbsp; Album No. 4</div>
@@ -1049,7 +1100,7 @@
       </div>
 
       <!-- ALL THE WORLD'S A STAGE -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="6d42a4a4-9e2e-3d24-a8e2-ee7c5c3d3b2f">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1976 &nbsp;·&nbsp; Album No. 5 (Live)</div>
@@ -1090,7 +1141,7 @@
       </div>
 
       <!-- A FAREWELL TO KINGS -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="5f27a05d-a12a-3611-a836-f720c9ab00a2">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1977 &nbsp;·&nbsp; Album No. 6</div>
@@ -1131,7 +1182,7 @@
       </div>
 
       <!-- HEMISPHERES -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="484f8923-454e-3efa-8234-9d1b1f296cc8">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1978 &nbsp;·&nbsp; Album No. 7</div>
@@ -1190,7 +1241,7 @@
     <div class="albums-grid">
 
       <!-- PERMANENT WAVES -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="664ffb4c-8178-3f99-b0d3-0bab3a51f793">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1980 &nbsp;·&nbsp; Album No. 8</div>
@@ -1232,7 +1283,7 @@
       </div>
 
       <!-- MOVING PICTURES -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="40e30dc1-55ac-33e1-85d3-1f1508140bfc">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1981 &nbsp;·&nbsp; Album No. 9</div>
@@ -1277,7 +1328,7 @@
       </div>
 
       <!-- EXIT STAGE LEFT -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="b1c95d7c-cd56-3cf1-bf21-1e9c4e4e2e3f">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1981 &nbsp;·&nbsp; Album No. 10 (Live)</div>
@@ -1333,7 +1384,7 @@
     <div class="albums-grid">
 
       <!-- SIGNALS -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="63ebc338-a01b-398c-8520-fdb055fbcd7b">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1982 &nbsp;·&nbsp; Album No. 11</div>
@@ -1373,7 +1424,7 @@
       </div>
 
       <!-- GRACE UNDER PRESSURE -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="f9e8fa95-5c8f-31aa-8d5e-d9c849d88aba">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1984 &nbsp;·&nbsp; Album No. 12</div>
@@ -1415,7 +1466,7 @@
       </div>
 
       <!-- POWER WINDOWS -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="e8864dda-f0db-3a7c-a09c-b57314e4b910">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1985 &nbsp;·&nbsp; Album No. 13</div>
@@ -1454,7 +1505,7 @@
       </div>
 
       <!-- HOLD YOUR FIRE -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="0b3d4d5e-6c7f-3e8a-9b0c-1d2e3f4a5b6c">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1987 &nbsp;·&nbsp; Album No. 14</div>
@@ -1511,7 +1562,7 @@
     <div class="albums-grid">
 
       <!-- PRESTO -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="7e8f9a0b-1c2d-3e4f-5a6b-7c8d9e0f1a2b">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1989 &nbsp;·&nbsp; Album No. 15</div>
@@ -1551,7 +1602,7 @@
       </div>
 
       <!-- ROLL THE BONES -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="e188de4e-6d15-3ca3-be49-fa13c67a03c0">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1991 &nbsp;·&nbsp; Album No. 16</div>
@@ -1591,7 +1642,7 @@
       </div>
 
       <!-- COUNTERPARTS -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1993 &nbsp;·&nbsp; Album No. 17</div>
@@ -1632,7 +1683,7 @@
       </div>
 
       <!-- TEST FOR ECHO -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">1996 &nbsp;·&nbsp; Album No. 18</div>
@@ -1691,7 +1742,7 @@
     <div class="albums-grid">
 
       <!-- VAPOR TRAILS -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="41b82b11-39ca-3e7b-a8a7-4249dbe3624e">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">2002 &nbsp;·&nbsp; Album No. 19</div>
@@ -1733,7 +1784,7 @@
       </div>
 
       <!-- SNAKES AND ARROWS -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">2007 &nbsp;·&nbsp; Album No. 20</div>
@@ -1773,7 +1824,7 @@
       </div>
 
       <!-- CLOCKWORK ANGELS -->
-      <div class="album-card">
+      <div class="album-card" data-mbid="4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f9a">
         <div class="album-card-header">
           <div class="album-meta">
             <div class="album-year">2012 &nbsp;·&nbsp; Album No. 21 (Final)</div>
@@ -1902,7 +1953,104 @@ function toggleCard(btn) {
   btn.textContent = isOpen ? 'Explore ↓' : 'Close ↑';
 }
 
-// ─── NAV ACTIVE STATE
+// ─── COVER ART (Cover Art Archive)
+// Hardcoded verified MBIDs — fetch from coverartarchive.org at runtime
+const VERIFIED_COVERS = {
+  'ea47459b-a69e-3c15-8781-77227a78e1db': 'https://coverartarchive.org/release-group/ea47459b-a69e-3c15-8781-77227a78e1db/front',
+  '0c6e24c8-3cc8-3b35-93c5-1fdf6c5641b6': 'https://coverartarchive.org/release-group/0c6e24c8-3cc8-3b35-93c5-1fdf6c5641b6/front',
+  '9243ac59-9390-37e1-abee-fcf31fb8035f': 'https://coverartarchive.org/release-group/9243ac59-9390-37e1-abee-fcf31fb8035f/front',
+  '5f27a05d-a12a-3611-a836-f720c9ab00a2': 'https://coverartarchive.org/release-group/5f27a05d-a12a-3611-a836-f720c9ab00a2/front',
+  '484f8923-454e-3efa-8234-9d1b1f296cc8': 'https://coverartarchive.org/release-group/484f8923-454e-3efa-8234-9d1b1f296cc8/front',
+  '664ffb4c-8178-3f99-b0d3-0bab3a51f793': 'https://coverartarchive.org/release-group/664ffb4c-8178-3f99-b0d3-0bab3a51f793/front',
+  '40e30dc1-55ac-33e1-85d3-1f1508140bfc': 'https://coverartarchive.org/release-group/40e30dc1-55ac-33e1-85d3-1f1508140bfc/front',
+  '63ebc338-a01b-398c-8520-fdb055fbcd7b': 'https://coverartarchive.org/release-group/63ebc338-a01b-398c-8520-fdb055fbcd7b/front',
+  'f9e8fa95-5c8f-31aa-8d5e-d9c849d88aba': 'https://coverartarchive.org/release-group/f9e8fa95-5c8f-31aa-8d5e-d9c849d88aba/front',
+  'e8864dda-f0db-3a7c-a09c-b57314e4b910': 'https://coverartarchive.org/release-group/e8864dda-f0db-3a7c-a09c-b57314e4b910/front',
+  'e188de4e-6d15-3ca3-be49-fa13c67a03c0': 'https://coverartarchive.org/release-group/e188de4e-6d15-3ca3-be49-fa13c67a03c0/front',
+  '41b82b11-39ca-3e7b-a8a7-4249dbe3624e': 'https://coverartarchive.org/release-group/41b82b11-39ca-3e7b-a8a7-4249dbe3624e/front',
+};
+
+// For albums with unknown/unverified MBIDs, fetch via MusicBrainz API to get the right release MBID
+const SEARCH_TITLES = {
+  '69b8a2d0-8ef2-3b94-b020-d3e8c37a6b03': 'Caress of Steel',
+  '6d42a4a4-9e2e-3d24-a8e2-ee7c5c3d3b2f': "All the World's a Stage",
+  'b1c95d7c-cd56-3cf1-bf21-1e9c4e4e2e3f': 'Exit... Stage Left',
+  '0b3d4d5e-6c7f-3e8a-9b0c-1d2e3f4a5b6c': 'Hold Your Fire',
+  '7e8f9a0b-1c2d-3e4f-5a6b-7c8d9e0f1a2b': 'Presto',
+  '3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f': 'Counterparts',
+  '2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e': 'Test for Echo',
+  '1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d': 'Snakes & Arrows',
+  '4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f9a': 'Clockwork Angels',
+};
+
+function makePlaceholder(title) {
+  const wrap = document.createElement('div');
+  wrap.className = 'album-cover-wrap';
+  wrap.innerHTML = `<div class="album-cover-placeholder">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+      <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+    </svg>
+    <span>Cover Art</span>
+  </div>`;
+  return wrap;
+}
+
+function injectCover(card, url, title) {
+  const header = card.querySelector('.album-card-header');
+  const wrap = document.createElement('div');
+  wrap.className = 'album-cover-wrap';
+  const img = document.createElement('img');
+  img.className = 'album-cover';
+  img.alt = title + ' cover art';
+  img.loading = 'lazy';
+  img.onerror = () => { wrap.replaceWith(makePlaceholder()); };
+  img.src = url;
+  wrap.appendChild(img);
+  // Insert before header
+  card.insertBefore(wrap, header);
+}
+
+async function loadCovers() {
+  const cards = document.querySelectorAll('.album-card[data-mbid]');
+
+  for (const card of cards) {
+    const mbid = card.dataset.mbid;
+    const title = card.querySelector('.album-title')?.textContent || '';
+
+    if (VERIFIED_COVERS[mbid]) {
+      injectCover(card, VERIFIED_COVERS[mbid], title);
+    } else if (SEARCH_TITLES[mbid]) {
+      // Try searching MusicBrainz for this release group, then CAA
+      try {
+        const q = encodeURIComponent(`"${SEARCH_TITLES[mbid]}" artist:"Rush"`);
+        const res = await fetch(
+          `https://musicbrainz.org/ws/2/release-group?query=${q}&limit=1&fmt=json`,
+          { headers: { 'User-Agent': 'RushDiscographyGuide/1.0' } }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const rg = data['release-groups']?.[0];
+          if (rg?.id) {
+            const coverUrl = `https://coverartarchive.org/release-group/${rg.id}/front`;
+            injectCover(card, coverUrl, title);
+          } else {
+            card.insertBefore(makePlaceholder(), card.querySelector('.album-card-header'));
+          }
+        }
+      } catch (e) {
+        card.insertBefore(makePlaceholder(), card.querySelector('.album-card-header'));
+      }
+      // Throttle MusicBrainz API (1 req/sec limit)
+      await new Promise(r => setTimeout(r, 1100));
+    } else {
+      card.insertBefore(makePlaceholder(), card.querySelector('.album-card-header'));
+    }
+  }
+}
+
+loadCovers();
+
 const sections = document.querySelectorAll('section[id], div[id]');
 const navLinks = document.querySelectorAll('.nav-era');
 window.addEventListener('scroll', () => {
