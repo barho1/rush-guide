@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUSH — A Complete Discography Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c0392b;
+    --red-bright: #e74c3c;
+    --gold: #d4a017;
+    --gold-dim: #8a6910;
+    --cream: #f0e8d0;
+    --cream-dim: #c8bfa0;
+    --dark: #0a0a0f;
+    --dark2: #12121a;
+    --dark3: #1a1a26;
+    --dark4: #22222e;
+    --mid: #2e2e3e;
+    --text: #d8d0b8;
+    --text-dim: #888070;
+    --star: #c8d8ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── STARFIELD ─── */
+  #starfield {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--star);
+    animation: twinkle linear infinite;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%   { opacity: 0; }
+    50%  { opacity: 0.9; }
+    100% { opacity: 0; }
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  /* ─── CONTENT WRAPPER ─── */
+  .content { position: relative; z-index: 2; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(192,57,43,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .red-star {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 40px;
+    animation: pulse-star 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(192,57,43,0.8));
+  }
+  @keyframes pulse-star {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(192,57,43,0.8)); }
+    50% { transform: scale(1.08); filter: drop-shadow(0 0 40px rgba(231,76,60,1)); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    line-height: 1;
+    text-shadow: 0 0 60px rgba(192,57,43,0.4), 0 2px 0 rgba(0,0,0,0.8);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+
+  .hero-subtitle {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream-dim);
+    letter-spacing: 0.08em;
+    margin-top: 20px;
+    max-width: 700px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.8s forwards;
+  }
+
+  .hero-divider {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    margin: 40px auto;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.1s forwards;
+  }
+
+  .hero-intro {
+    max-width: 700px;
+    font-size: 1.1rem;
+    color: var(--text);
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+
+  .scroll-hint {
+    margin-top: 60px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--text-dim);
+    opacity: 0;
+    animation: fadeIn 2s ease 2s forwards, float 3s ease-in-out 2s infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ─── ERA NAVIGATION ─── */
+  .nav-strip {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(192,57,43,0.3);
+    padding: 0 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .nav-strip::-webkit-scrollbar { height: 2px; }
+  .nav-strip::-webkit-scrollbar-thumb { background: var(--red); }
+
+  .nav-inner {
+    display: inline-flex;
+    gap: 0;
+    align-items: center;
+    min-width: max-content;
+    margin: 0 auto;
+  }
+
+  .nav-era {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 14px 18px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .nav-era:hover, .nav-era.active {
+    color: var(--cream);
+    border-bottom-color: var(--red);
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+  }
+
+  /* ─── ERA BLOCK ─── */
+  .era-block {
+    padding: 80px 0 40px;
+  }
+
+  .era-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(192,57,43,0.2);
+  }
+
+  .era-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(192,57,43,0.15);
+    line-height: 1;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .era-info { flex: 1; }
+
+  .era-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .era-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .era-desc {
+    font-size: 1rem;
+    color: var(--text-dim);
+    font-style: italic;
+    max-width: 680px;
+    font-weight: 300;
+  }
+
+  /* ─── ALBUM CARDS ─── */
+  .albums-grid {
+    display: grid;
+    gap: 28px;
+  }
+
+  .album-card {
+    background: linear-gradient(135deg, var(--dark2) 0%, var(--dark3) 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-left: 3px solid var(--red);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-left-color 0.25s;
+    cursor: pointer;
+  }
+  .album-card:hover {
+    transform: translateX(4px);
+    box-shadow: -4px 0 24px rgba(192,57,43,0.25), 0 8px 32px rgba(0,0,0,0.4);
+    border-left-color: var(--red-bright);
+  }
+
+  .album-card-header {
+    padding: 24px 28px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .album-meta { flex: 1; }
+
+  .album-year {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .album-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .album-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border: 1px solid rgba(192,57,43,0.4);
+    color: var(--red-bright);
+    border-radius: 1px;
+    text-transform: uppercase;
+  }
+  .tag.gold {
+    border-color: rgba(212,160,23,0.4);
+    color: var(--gold);
+  }
+  .tag.blue {
+    border-color: rgba(100,150,220,0.4);
+    color: #6496dc;
+  }
+
+  .album-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .rating-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .rating-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .album-body {
+    display: none;
+    padding: 0 28px 28px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    animation: expandDown 0.3s ease;
+  }
+  .album-body.open { display: block; }
+  @keyframes expandDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .album-body-inner {
+    padding-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .album-section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .album-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .key-tracks {
+    list-style: none;
+    margin-top: 4px;
+  }
+  .key-tracks li {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--cream-dim);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .key-tracks li::before {
+    content: '▶';
+    font-size: 0.5rem;
+    color: var(--red);
+    flex-shrink: 0;
+  }
+
+  .expand-btn {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: none;
+    cursor: pointer;
+    border-radius: 1px;
+    transition: color 0.2s, border-color 0.2s;
+    align-self: center;
+  }
+  .expand-btn:hover {
+    color: var(--cream);
+    border-color: var(--red);
+  }
+
+  .album-card-header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ─── MEMBERS PANEL ─── */
+  .members-section {
+    background: linear-gradient(135deg, var(--dark2), var(--dark3));
+    border: 1px solid rgba(192,57,43,0.2);
+    border-radius: 2px;
+    padding: 50px 40px;
+    margin: 60px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .members-section::before {
+    content: 'POWER TRIO';
+    position: absolute;
+    top: 20px; right: 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: rgba(192,57,43,0.2);
+    pointer-events: none;
+  }
+
+  .members-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 30px;
+    letter-spacing: 0.08em;
+  }
+
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .member-card {
+    text-align: center;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(0,0,0,0.2);
+  }
+  .member-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+  .member-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .member-role {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .member-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* ─── TIMELINE BAR ─── */
+  .timeline-bar {
+    margin: 60px 0;
+    padding: 40px;
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 2px;
+  }
+  .timeline-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .timeline-track {
+    position: relative;
+    height: 4px;
+    background: var(--dark4);
+    margin: 30px 0 10px;
+    border-radius: 2px;
+  }
+  .timeline-segments {
+    display: flex;
+    height: 100%;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .timeline-seg {
+    height: 100%;
+    position: relative;
+    transition: flex 0.3s;
+  }
+  .timeline-seg-label {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .seg-heavy { background: linear-gradient(90deg, #8B0000, #c0392b); flex: 2; }
+  .seg-concept { background: linear-gradient(90deg, #4a1580, #7c3aed); flex: 3; }
+  .seg-synth { background: linear-gradient(90deg, #1a4a80, #2980b9); flex: 4; }
+  .seg-return { background: linear-gradient(90deg, #1a6040, #27ae60); flex: 3; }
+  .seg-late { background: linear-gradient(90deg, #806040, #c0932b); flex: 2; }
+
+  .timeline-legend { display: none; }
+
+  /* ─── LEGACY SECTION ─── */
+  .legacy-section {
+    padding: 60px 0;
+    text-align: center;
+    position: relative;
+  }
+  .legacy-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--red));
+  }
+  .legacy-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 24px;
+    padding-top: 70px;
+  }
+  .legacy-quote {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream-dim);
+    max-width: 700px;
+    margin: 0 auto 16px;
+    line-height: 1.5;
+  }
+  .legacy-attribution {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+
+  .footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 24px;
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--text-dim);
+  }
+
+  /* ─── RESPONSIVE ─── */
+
+  /* Tablet: 600–899px */
+  @media (max-width: 899px) {
+    body { font-size: 16px; }
+
+    .main-container { padding: 0 16px 80px; }
+
+    /* Members: 2 columns on tablet */
+    .members-section { padding: 36px 24px; }
+    .members-grid { grid-template-columns: repeat(2, 1fr); }
+
+    /* Timeline: reduce padding */
+    .timeline-bar { padding: 28px 24px; }
+    .timeline-seg-label { font-size: 0.48rem; }
+
+    /* Era headers */
+    .era-block { padding: 60px 0 30px; }
+    .era-header { flex-direction: row; align-items: center; gap: 16px; margin-bottom: 36px; }
+    .era-number { font-size: 3.5rem; }
+
+    /* Album cards */
+    .album-card-header { padding: 18px 20px 16px; gap: 12px; }
+    .album-body { padding: 0 20px 20px; }
+    .album-body-inner { grid-template-columns: 1fr; gap: 18px; }
+
+    /* Legacy 3-col grid → 2 col */
+    .legacy-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+
+  /* Mobile: up to 599px */
+  @media (max-width: 599px) {
+    body { font-size: 15px; }
+
+    /* Hero */
+    .hero { padding: 48px 16px 40px; min-height: auto; }
+    .red-star { width: 80px; height: 80px; margin-bottom: 24px; }
+    .hero-eyebrow { font-size: 0.6rem; letter-spacing: 0.2em; }
+    .hero-divider { margin: 28px auto; }
+    .hero-intro { font-size: 1rem; }
+    .scroll-hint { margin-top: 36px; }
+
+    /* Nav: tighter padding on small screens */
+    .nav-era { padding: 12px 12px; font-size: 0.58rem; letter-spacing: 0.08em; }
+
+    /* Main container */
+    .main-container { padding: 0 12px 60px; }
+
+    /* Members: single column */
+    .members-section { padding: 28px 16px; margin: 40px 0; }
+    .members-section::before { display: none; }
+    .members-grid { grid-template-columns: 1fr; gap: 14px; }
+    .members-title { font-size: 0.9rem; margin-bottom: 20px; }
+    .member-card { padding: 16px; }
+    .member-icon { font-size: 2rem; }
+
+    /* Timeline: vertical list on mobile instead of horizontal bar */
+    .timeline-bar { padding: 24px 16px; margin: 40px 0; }
+    .timeline-track { display: none; }
+    .timeline-legend { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .timeline-legend-item {
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.1em; color: var(--text-dim);
+    }
+    .timeline-legend-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+
+    /* Era blocks */
+    .era-block { padding: 48px 0 24px; }
+    .era-header { flex-direction: column; gap: 6px; margin-bottom: 28px; padding-bottom: 20px; }
+    .era-number { font-size: 2.5rem; line-height: 1; }
+    .era-title { font-size: clamp(1.1rem, 5vw, 1.5rem); }
+    .era-desc { font-size: 0.9rem; }
+
+    /* Album cards: tighter, full-width friendly */
+    .albums-grid { gap: 16px; }
+    .album-card-header {
+      padding: 16px 14px 14px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .album-card-header-actions {
+      display: flex;
+      flex-direction: row !important;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .album-rating { flex-direction: row; align-items: center; gap: 8px; }
+    .rating-value { font-size: 1.2rem; }
+    .album-title { font-size: clamp(1rem, 4.5vw, 1.3rem); }
+    .album-year { font-size: 0.62rem; letter-spacing: 0.15em; }
+    .expand-btn { padding: 8px 14px; font-size: 0.6rem; }
+    .album-body { padding: 0 14px 18px; }
+    .album-body-inner { grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
+    .album-text { font-size: 0.9rem; }
+    .key-tracks li { font-size: 0.7rem; }
+
+    /* Legacy section */
+    .legacy-title { font-size: clamp(1rem, 5vw, 1.5rem); padding-top: 60px; }
+    .legacy-quote { font-size: clamp(1rem, 4vw, 1.3rem); }
+    .legacy-grid { grid-template-columns: 1fr !important; }
+    .legacy-start-box { padding: 20px 16px !important; }
+  }
+
+  /* Very small screens: 374px and below */
+  @media (max-width: 374px) {
+    .hero-title { font-size: clamp(3rem, 14vw, 4rem); }
+    .nav-era { padding: 10px 8px; font-size: 0.52rem; letter-spacing: 0.05em; }
+    .album-card-header { padding: 14px 12px 12px; }
+    .era-number { font-size: 2rem; }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- STARFIELD -->
+<div id="starfield"></div>
+
+<div class="content">
+
+<!-- ─── HERO ─── -->
+<header class="hero">
+  <svg class="red-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="#c0392b" stroke="#e74c3c" stroke-width="1.5"/>
+    <polygon points="50,18 58,38 80,38 63,51 70,73 50,60 30,73 37,51 20,38 42,38" fill="#8B0000"/>
+  </svg>
+  <p class="hero-eyebrow">Toronto · Ontario · 1968 – 2015</p>
+  <h1 class="hero-title">RUSH</h1>
+  <p class="hero-subtitle">A Complete Discography & Listener's Guide to Canada's Greatest Progressive Rock Power Trio</p>
+  <div class="hero-divider"></div>
+  <p class="hero-intro">Forty-four years. Nineteen studio albums. Three musicians who redefined what a small band could sound like. This guide takes you through every chapter of Rush's extraordinary journey — from hard-edged blues rock to sprawling sci-fi epics, from glistening synthesizer landscapes to triumphant late-career returns to form.</p>
+  <p class="scroll-hint">↓ &nbsp; scroll to explore &nbsp; ↓</p>
+</header>
+
+<!-- ─── NAV ─── -->
+<nav class="nav-strip">
+  <div class="nav-inner">
+    <a href="#members" class="nav-era">The Band</a>
+    <a href="#era1" class="nav-era">Hard Rock Origins</a>
+    <a href="#era2" class="nav-era">Concept & Epic</a>
+    <a href="#era3" class="nav-era">Commercial Peak</a>
+    <a href="#era4" class="nav-era">Synth Era</a>
+    <a href="#era5" class="nav-era">Return to Guitar</a>
+    <a href="#era6" class="nav-era">Late Period</a>
+    <a href="#legacy" class="nav-era">Legacy</a>
+  </div>
+</nav>
+
+<div class="main-container">
+
+  <!-- ─── MEMBERS ─── -->
+  <section id="members" class="members-section reveal">
+    <div class="members-title">THE POWER TRIO</div>
+    <div class="members-grid">
+      <div class="member-card">
+        <div class="member-icon">🎸</div>
+        <div class="member-name">Geddy Lee</div>
+        <div class="member-role">Bass · Vocals · Keyboards</div>
+        <div class="member-desc">Born Gary Lee Weinrib in Toronto. His high, piercing tenor is one of rock's most distinctive voices. A bassist of extraordinary complexity who simultaneously anchored the rhythm section while serving as harmonic lead. From the 1980s onward, he also operated banks of synthesizers with his feet — quite literally playing three instruments at once.</div>
+      </div>
+      <div class="member-card">
+        <div class="member-icon">🎸</div>
+        <div class="member-name">Alex Lifeson</div>
+        <div class="member-role">Guitar · Backing Vocals</div>
+        <div class="member-desc">Born Aleksandar Živojinović in Fernie, B.C. Lifeson's guitar work evolved dramatically across Rush's career — from Cream-influenced blues rock to open-chorded acoustic grandeur, from heavily chorused 80s textures to the hard-edged precision of the late period. A criminally underrated player who always served the song over sheer technique.</div>
+      </div>
+      <div class="member-card">
+        <div class="member-icon">🥁</div>
+        <div class="member-name">Neil Peart</div>
+        <div class="member-role">Drums · Percussion · Lyrics</div>
+        <div class="member-desc">Joined in 1974, replacing original drummer John Rutsey. Peart became the primary lyricist — a rare, profound thinker who drew on Ayn Rand, mythology, existentialism, and later, humanism. As a drummer, he is widely considered one of the greatest of all time: a symphony of precision and power within the confines of a trio. Passed away January 7, 2020.</div>
+      </div>
+    </div>
+    <div style="margin-top:28px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.06);">
+      <p class="album-text" style="font-style:italic; color:var(--text-dim); max-width:800px;">
+        <strong style="color:var(--cream-dim);">A note on John Rutsey:</strong> Rush's original drummer appeared on the debut album before departing due to health issues (diabetes) and creative differences — he had little interest in the more ambitious musical direction the band was pursuing. His departure opened the door for Peart, who would transform Rush from a capable hard rock band into something genuinely singular.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── TIMELINE ─── -->
+  <div class="timeline-bar reveal">
+    <div class="timeline-title">// musical eras — 1974 to 2012</div>
+    <div class="timeline-track">
+      <div class="timeline-segments">
+        <div class="timeline-seg seg-heavy"><span class="timeline-seg-label">Hard Rock<br>74–75</span></div>
+        <div class="timeline-seg seg-concept"><span class="timeline-seg-label">Concept/Epic<br>76–78</span></div>
+        <div class="timeline-seg seg-synth"><span class="timeline-seg-label">Synth/Pop<br>80–87</span></div>
+        <div class="timeline-seg seg-return"><span class="timeline-seg-label">Guitar Return<br>89–96</span></div>
+        <div class="timeline-seg seg-late"><span class="timeline-seg-label">Late Period<br>02–12</span></div>
+      </div>
+    </div>
+    <p style="margin-top:50px; font-size:0.9rem; color:var(--text-dim); font-style:italic;">Rush refused to stand still. Few bands in rock history underwent such radical and deliberate stylistic reinventions — not from commercial pressure, but from genuine artistic restlessness. Each era built on the last, even as it departed from it.</p>
+    <!-- Mobile-only legend -->
+    <div class="timeline-legend">
+      <div class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#c0392b;"></span>Hard Rock Era — 1974–75</div>
+      <div class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#7c3aed;"></span>Concept &amp; Epic — 1976–78</div>
+      <div class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#2980b9;"></span>Synth Era — 1980–87</div>
+      <div class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#27ae60;"></span>Guitar Return — 1989–96</div>
+      <div class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#c0932b;"></span>Late Period — 2002–12</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       ERA 1: HARD ROCK ORIGINS
+  ═══════════════════════════════════════════════ -->
+  <section id="era1" class="era-block reveal">
+    <div class="era-header">
+      <div class="era-number">I</div>
+      <div class="era-info">
+        <div class="era-label">// Era One · 1974–1975</div>
+        <div class="era-title">Hard Rock Origins<br><span style="color:var(--red);">The Zeppelin Shadow</span></div>
+        <div class="era-desc">Before prog, before philosophy, before synthesizers — there was a raw, Zeppelin-worshipping power trio from Willowdale, Ontario, with a singer who could strip paint off walls.</div>
+      </div>
+    </div>
+    <div class="albums-grid">
+
+      <!-- RUSH S/T -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1974 &nbsp;·&nbsp; Album No. 1</div>
+            <div class="album-title">Rush</div>
+            <div class="album-tags">
+              <span class="tag">Hard Rock</span>
+              <span class="tag">Blues Rock</span>
+              <span class="tag">Proto-Metal</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value" style="color:var(--text-dim);">★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">Self-released on Moon Records before being picked up by Mercury, this debut is the work of a different Rush — with original drummer John Rutsey driving a tightly wound hard rock machine. The debt to Led Zeppelin is obvious and cheerfully worn: crunching riffs, Geddy's glass-shattering wail, and Alex's bluesy swagger. Think early Zeppelin filtered through Ontario garage sensibility. There are no epics here, no philosophy — just young men playing loud and fast. The band had to record it quickly due to budget constraints, which gives it a rawness that later albums largely abandoned.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Finding My Way</li>
+                <li>In the Mood</li>
+                <li>Working Man — the blue-collar anthem that earned them US radio play</li>
+                <li>Before and After</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// Why It Matters</div>
+              <p class="album-text">Historically essential rather than artistically definitive. "Working Man" became their calling card, connecting with American audiences who heard something of the Zeppelin/Sabbath DNA in Rush. Without it, there would be no Fly by Night.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLY BY NIGHT -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1975 &nbsp;·&nbsp; Album No. 2</div>
+            <div class="album-title">Fly by Night</div>
+            <div class="album-tags">
+              <span class="tag">Hard Rock</span>
+              <span class="tag">Proto-Prog</span>
+              <span class="tag gold">Neil's Debut</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value" style="color:var(--text-dim);">★★★½</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">The first album with Neil Peart, and the difference is immediate and enormous. Recorded within months of Peart joining, Fly by Night still belongs to the hard rock era but the intellectual ambition has arrived. Peart's lyrics bring mythological and philosophical currents — "By-Tor and the Snow Dog" is Rush's first true epic, a narrative fantasy piece in multiple sections. You can feel the seams of what they are becoming: the hard rock chassis is intact but straining against bigger ideas.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Anthem — Ayn Rand's influence appears for the first time</li>
+                <li>Fly by Night — crisp, melodic, still a live staple</li>
+                <li>By-Tor and the Snow Dog — their first multi-part suite</li>
+                <li>Making Memories</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// The Turning Point</div>
+              <p class="album-text">Peart's debut fundamentally altered Rush's creative center of gravity. He wasn't just a drummer — he was a poet, a philosopher, and a lyrical engine. This album is where the Rush we know truly begins.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARESS OF STEEL -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1975 &nbsp;·&nbsp; Album No. 3</div>
+            <div class="album-title">Caress of Steel</div>
+            <div class="album-tags">
+              <span class="tag">Hard Rock</span>
+              <span class="tag">Early Prog</span>
+              <span class="tag">Experimental</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value" style="color:var(--text-dim);">★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">A commercial disaster and an artistic watershed. Mercury Records hated it. Audiences were confused. The band called the ensuing tour the "Down the Tubes Tour." But Caress of Steel is the album where Rush first pushed completely beyond hard rock into long-form prog composition. Side two is essentially one 20-minute piece ("The Necromancer") and the album closes with the sprawling "The Fountain of Lamneth" — nearly all of side four. It's uneven and self-indulgent in places, but represents the band choosing art over commerce at a moment of genuine career risk. That courage would define them forever after.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Bastille Day — ferocious opener, still a live highlight</li>
+                <li>I Think I'm Going Bald — goofy hard rock oddity</li>
+                <li>The Necromancer — three-part narrative fantasy epic</li>
+                <li>The Fountain of Lamneth — ambitious 20-minute suite</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// Context</div>
+              <p class="album-text">Mercury threatened to drop them if the next album didn't sell. Rush responded by writing 2112 — one of the most celebrated prog rock albums ever made. The failure of Caress of Steel arguably saved Rush's artistic soul.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ERA 2: CONCEPT & EPIC
+  ═══════════════════════════════════════════════ -->
+  <section id="era2" class="era-block reveal">
+    <div class="era-header">
+      <div class="era-number">II</div>
+      <div class="era-info">
+        <div class="era-label">// Era Two · 1976–1978</div>
+        <div class="era-title">Concept, Epic & Philosophy<br><span style="color:#9b59b6;">The Golden Age</span></div>
+        <div class="era-desc">Three albums that established Rush as one of the defining bands of progressive rock — ambitious, philosophical, technically staggering, and utterly unlike anything else on the radio.</div>
+      </div>
+    </div>
+    <div class="albums-grid">
+
+      <!-- 2112 -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1976 &nbsp;·&nbsp; Album No. 4</div>
+            <div class="album-title">2112</div>
+            <div class="album-tags">
+              <span class="tag gold">Masterpiece</span>
+              <span class="tag">Concept</span>
+              <span class="tag">Prog Rock</span>
+              <span class="tag">Hard Rock</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">The album that saved Rush's career and secured their artistic independence. Recorded as a deliberate challenge to Mercury's commercial demands, 2112 opens with a 20-minute title suite — a dystopian sci-fi narrative loosely inspired by Ayn Rand's "Anthem," in which a lone individual discovers a guitar in a society that has outlawed music, only to be crushed by the totalitarian Priests of Syrinx. It is one of rock music's most complete extended compositions: dynamic, emotionally devastating, and performed with breathtaking technical skill. The second half of the album is a collection of shorter songs that are among the band's best. "Something for Nothing" closes with perhaps the most concise statement of Rand's individualist philosophy set to music.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>2112 (suite) — all seven sections, especially "Overture" and "The Temples of Syrinx"</li>
+                <li>A Passage to Bangkok — funky, riff-heavy, crowd-pleaser</li>
+                <li>The Twilight Zone — based on Rod Serling</li>
+                <li>Lessons — warm and melodic acoustic piece</li>
+                <li>Something for Nothing</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// Start Here</div>
+              <p class="album-text">If you are new to Rush, <em>2112</em> is the single best entry point. It captures the full scope of who they were at their most powerful — the ambition, the riffing, the poetry — in one overwhelming statement. The red star pentagram on the cover became an iconic image inseparable from the band.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL THE WORLD'S A STAGE -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1976 &nbsp;·&nbsp; Album No. 5 (Live)</div>
+            <div class="album-title">All the World's a Stage</div>
+            <div class="album-tags">
+              <span class="tag blue">Live</span>
+              <span class="tag">Hard Rock</span>
+              <span class="tag">Prog Rock</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">Recorded at Massey Hall in Toronto — a triumphant homecoming — this double live album captured the 2112-era Rush at their raw, powerful best. Unlike the studio albums with their layered production, here you hear just three men filling an arena. Peart's extended drum solo became a live institution. The performances are fierce and slightly ragged in the best possible way. This is proof that Rush could translate the studio complexity to a live setting with full conviction.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Highlights</div>
+              <ul class="key-tracks">
+                <li>Bastille Day (live)</li>
+                <li>By-Tor and the Snow Dog (live)</li>
+                <li>2112 (suite, live)</li>
+                <li>Working Man / Finding My Way medley</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// Note</div>
+              <p class="album-text">An important document of the early era — valuable historically and viscerally exciting. Not the place to start, but essential for understanding how the band actually sounded in the mid-1970s.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A FAREWELL TO KINGS -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1977 &nbsp;·&nbsp; Album No. 6</div>
+            <div class="album-title">A Farewell to Kings</div>
+            <div class="album-tags">
+              <span class="tag gold">Essential</span>
+              <span class="tag">Prog Rock</span>
+              <span class="tag">Acoustic</span>
+              <span class="tag">Synthesizers</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★½</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">Recorded at Rockfield Studio in Wales, Farewell to Kings marks a significant evolution — the first Rush album to incorporate synthesizers in a meaningful way, and the first to lean heavily on acoustic guitar textures and more sophisticated arrangements. The sound becomes richer, more cinematic. "Xanadu" is a masterwork: a nine-minute piece inspired by Coleridge's "Kubla Khan," featuring marimba, orchestral bells, and interlocking guitar lines before exploding into a hard-rocking conclusion. "Cygnus X-1 Book I" opens the mythology that would be concluded on the next album. Peart's lyrics reach toward mythology and philosophy with increasing confidence.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>A Farewell to Kings — acoustic/electric hybrid opener</li>
+                <li>Xanadu ★ — nine-minute Coleridge-inspired epic, peak prog Rush</li>
+                <li>Closer to the Heart — their most beloved radio track to this point</li>
+                <li>Cygnus X-1 — ominous 10-minute space odyssey</li>
+                <li>Madrigal — brief, tender acoustic interlude</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEMISPHERES -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1978 &nbsp;·&nbsp; Album No. 7</div>
+            <div class="album-title">Hemispheres</div>
+            <div class="album-tags">
+              <span class="tag gold">Prog Summit</span>
+              <span class="tag">Concept</span>
+              <span class="tag">Complex</span>
+              <span class="tag">Suite</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★½</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">The apex — and end — of Rush's long-form suite era. Side one is entirely occupied by "Cygnus X-1 Book II: Hemispheres," an 18-minute piece that completes the narrative begun on Farewell to Kings, weaving Greek mythology (Apollo vs. Dionysus) into the Cygnus space traveler story. It is technically the most demanding thing they had yet attempted, and the band was nearly destroyed making it — the recording process was grueling, overlong, and nearly broke the group. Peart has noted that by Hemispheres, the conceptual approach had become a trap: everything had to be this elaborate. The album would mark the last of the grand suites. Side two features "The Trees" — a political allegory about oaks and maples — and "La Villa Strangiato," a 9-minute instrumental that remains one of the most celebrated in rock.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Cygnus X-1 Book II: Hemispheres — 18 min., the great suite</li>
+                <li>Circumstances — brisk hard rocker with French lyrics</li>
+                <li>The Trees — deceptively simple political allegory</li>
+                <li>La Villa Strangiato ★ — 9-min. all-instrumental masterpiece</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// Turning Point</div>
+              <p class="album-text">After Hemispheres, Rush consciously rejected the side-long suite format. Peart later admitted the conceptual approach had become creatively constraining. <em>Permanent Waves</em> would be a direct response: tighter songs, more melodic accessibility, no 20-minute pieces.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ERA 3: COMMERCIAL PEAK
+  ═══════════════════════════════════════════════ -->
+  <section id="era3" class="era-block reveal">
+    <div class="era-header">
+      <div class="era-number">III</div>
+      <div class="era-info">
+        <div class="era-label">// Era Three · 1980–1981</div>
+        <div class="era-title">Craftsmanship & Commercial Peak<br><span style="color:#27ae60;">The Perfect Balance</span></div>
+        <div class="era-desc">Two albums where Rush achieved the perfect synthesis: musically sophisticated, lyrically complex, yet accessible and melodically direct. Their commercial and creative peak, simultaneously.</div>
+      </div>
+    </div>
+    <div class="albums-grid">
+
+      <!-- PERMANENT WAVES -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1980 &nbsp;·&nbsp; Album No. 8</div>
+            <div class="album-title">Permanent Waves</div>
+            <div class="album-tags">
+              <span class="tag gold">Masterpiece</span>
+              <span class="tag">Prog Rock</span>
+              <span class="tag">New Wave Influence</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">A pivotal reinvention. Reacting against the excess of the suite era, Rush stripped down and embraced a new philosophy: complex ideas in concise forms. You can hear the influence of new wave and reggae (the latter explicit in "The Spirit of Radio"'s breakdown) absorbed and re-expressed in Rush's own voice. The songs are tighter — mostly under seven minutes — but no less sophisticated. Peart's lyrics move toward more humanistic themes. Terry Brown's production is immaculate. This album rewrote the rules for what a Rush album could be, and it influenced a generation of prog and hard rock musicians who heard it as proof that musical intelligence and emotional impact weren't mutually exclusive.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>The Spirit of Radio ★ — anthem, reggae breakdown, and manifesto</li>
+                <li>Freewill — philosophy set to unstoppable groove</li>
+                <li>Jacob's Ladder — seven-minute epic with shifting time signatures</li>
+                <li>Entre Nous — reflection on human connection</li>
+                <li>Natural Science ★ — three-part masterwork closing the album</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// The New Philosophy</div>
+              <p class="album-text">"The medium is the message" — Peart quotes McLuhan explicitly in "The Spirit of Radio." <em>Permanent Waves</em> is itself a McLuhan argument: that the <em>form</em> of a song is as communicative as its content. Rush now proved they could make a 3-minute song as intellectually dense as an 18-minute suite.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOVING PICTURES -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1981 &nbsp;·&nbsp; Album No. 9</div>
+            <div class="album-title">Moving Pictures</div>
+            <div class="album-tags">
+              <span class="tag gold">Greatest Album</span>
+              <span class="tag">Prog Rock</span>
+              <span class="tag">Hard Rock</span>
+              <span class="tag">Perfect</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">Simply one of the greatest rock albums ever recorded. Moving Pictures is the culmination of everything Rush had been building toward since 1974 — the intelligence, the power, the melody, the precision — compressed into 40 minutes of absolute perfection. Every track is exceptional. Not a single filler moment. The album achieved massive commercial success while remaining genuinely progressive and complex. "Tom Sawyer" became their signature song — a philosophical meditation on the modern individual set to a groove that made it a rock radio staple. "YYZ" is an instrumental showcase named after Toronto Pearson Airport's call sign, opening with that code in Morse rhythm. The production by Terry Brown is the finest of their career.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Tom Sawyer ★ — THE Rush song. Peak of the peak.</li>
+                <li>Red Barchetta — short story condensed into a song</li>
+                <li>YYZ ★ — instrumental showcase, Morse code opening</li>
+                <li>Limelight — on fame and the alienation of celebrity</li>
+                <li>The Camera Eye — final long-form piece of this era (11 min.)</li>
+                <li>Witch Hunt — dark, ominous closer</li>
+                <li>Vital Signs — reggae-inflected future-gazing</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// If You Own One Rush Album</div>
+              <p class="album-text">It is <em>Moving Pictures</em>. No question. This is the album that defines Rush for the general public, captures their greatest strengths, and stands as one of the finest progressive rock recordings of the 1980s — or any decade.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXIT STAGE LEFT -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1981 &nbsp;·&nbsp; Album No. 10 (Live)</div>
+            <div class="album-title">Exit... Stage Left</div>
+            <div class="album-tags">
+              <span class="tag blue">Live</span>
+              <span class="tag">Career Snapshot</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">Recorded on the Permanent Waves and Moving Pictures tours, Exit Stage Left captures Rush at an extraordinary live peak. The performances are meticulous without being sterile — there is a looseness and confidence here that speaks to a band at the height of their powers. This is the best document of the 1980–1981 Rush live experience, and includes definitive live readings of classics from the Farewell to Kings and Hemispheres era alongside the new material.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Highlights</div>
+              <ul class="key-tracks">
+                <li>The Spirit of Radio (live)</li>
+                <li>Tom Sawyer (live)</li>
+                <li>Xanadu (live)</li>
+                <li>La Villa Strangiato (live)</li>
+                <li>YYZ (live)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ERA 4: SYNTH ERA
+  ═══════════════════════════════════════════════ -->
+  <section id="era4" class="era-block reveal">
+    <div class="era-header">
+      <div class="era-number">IV</div>
+      <div class="era-info">
+        <div class="era-label">// Era Four · 1982–1987</div>
+        <div class="era-title">The Synthesizer Years<br><span style="color:#2980b9;">New Landscapes, New Controversies</span></div>
+        <div class="era-desc">Rush embraced the Oberheim, Roland, and Sequential Circuits synthesizers of the 1980s with the same passion they'd brought to prog rock. Lifeson's guitar was increasingly pushed into the background. Not everyone followed them willingly — but these albums sold millions.</div>
+      </div>
+    </div>
+    <div class="albums-grid">
+
+      <!-- SIGNALS -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1982 &nbsp;·&nbsp; Album No. 11</div>
+            <div class="album-title">Signals</div>
+            <div class="album-tags">
+              <span class="tag blue">Synth-Prog</span>
+              <span class="tag">New Wave</span>
+              <span class="tag">Transitional</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">The first full step into synth territory, and the last album with producer Terry Brown. Signals is arguably the best of the synth era — it retains a muscular edge even as synthesizers proliferate. "Subdivisions" is one of Rush's greatest songs: an unflinching portrait of suburban alienation and the cruelty inflicted on those who don't conform. Geddy's bass playing remains prominent. The new wave influence is more pronounced, but so is the emotional directness. Peart's lyrics begin examining the human condition at a more personal level.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Subdivisions ★ — suburban alienation, a career highlight</li>
+                <li>The Analog Kid — nostalgia for simpler times</li>
+                <li>Chemistry — about the band's own creative chemistry</li>
+                <li>Digital Man — reggae-influenced, surprisingly funky</li>
+                <li>The Weapon — from a planned "Fear" trilogy of songs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRACE UNDER PRESSURE -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1984 &nbsp;·&nbsp; Album No. 12</div>
+            <div class="album-title">Grace Under Pressure</div>
+            <div class="album-tags">
+              <span class="tag blue">Synth-Prog</span>
+              <span class="tag">Dark</span>
+              <span class="tag">Cold War</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">The darkest Rush album. Produced by Peter Henderson (after a painful split with Terry Brown), Grace Under Pressure captures the Cold War anxiety of 1984 with remarkable clarity. The lyrics deal with nuclear dread, mass conformity, genocide, and resilience. Geddy's voice is lower and more strained here — not from lack of ability but from emotional weight. The synthesizers are colder and more textural. "Distant Early Warning" became a significant hit. Despite its bleakness, the album ends with "Between the Wheels" — one of Rush's most powerful and affecting closers.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Distant Early Warning — Cold War dread as art rock</li>
+                <li>Afterimage — a tribute to a deceased friend</li>
+                <li>Red Sector A — about concentration camp survival (inspired by Geddy's mother)</li>
+                <li>The Enemy Within — Part I of the Fear trilogy</li>
+                <li>Between the Wheels ★ — devastating closer</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// Hidden Depth</div>
+              <p class="album-text">"Red Sector A" draws on Geddy's family history — his mother survived the Nazi concentration camps. It's among the most personal things Peart ever wrote as a lyricist for another person, and it shows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POWER WINDOWS -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1985 &nbsp;·&nbsp; Album No. 13</div>
+            <div class="album-title">Power Windows</div>
+            <div class="album-tags">
+              <span class="tag blue">Peak Synth</span>
+              <span class="tag">Orchestral</span>
+              <span class="tag">Pop-Adjacent</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★½</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">Produced by Peter Collins, Power Windows doubles down on the synth approach with lush orchestration and layered keyboards. It's the most "produced" Rush album, and to some ears the least "Rush" — guitars are barely present. Yet the songwriting is strong: "The Big Money" is a sharply observed critique of capitalism, and "Mystic Rhythms" is a genuinely beautiful ambient-prog piece. The album reflects the mid-80s production aesthetic more than any other Rush record, which is both its strength and its weakness depending on your tolerance for that era's sonic conventions.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>The Big Money — propulsive, observational capitalism critique</li>
+                <li>Grand Designs — statement of artistic purpose</li>
+                <li>Mystic Rhythms — spiritual, atmospheric, beautiful</li>
+                <li>Manhattan Project — on the atomic bomb's creation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOLD YOUR FIRE -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1987 &nbsp;·&nbsp; Album No. 14</div>
+            <div class="album-title">Hold Your Fire</div>
+            <div class="album-tags">
+              <span class="tag blue">Synth</span>
+              <span class="tag">Melodic</span>
+              <span class="tag">Mature</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">The last album of the full synth era, and a sign that the band sensed the creative constraints of the approach. Hold Your Fire is melodically the warmest of the keyboard-heavy albums — there are genuine pop hooks and Geddy's vocals have descended to a more natural register. But the balance has tipped too far toward textural density: Alex Lifeson reportedly felt creatively suffocated, his guitar buried in a sea of synthesis. "Time Stand Still" features a guest vocal from Aimee Mann, a rare collaboration. The album sold well but signaled a need for change.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Force Ten — charging opener</li>
+                <li>Time Stand Still — guest vocals from Aimee Mann</li>
+                <li>Lock and Key — strong mid-album rocker</li>
+                <li>Mission — on the artist's dedication to craft</li>
+                <li>Turn the Page — reflective closer</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ERA 5: RETURN TO GUITAR
+  ═══════════════════════════════════════════════ -->
+  <section id="era5" class="era-block reveal">
+    <div class="era-header">
+      <div class="era-number">V</div>
+      <div class="era-info">
+        <div class="era-label">// Era Five · 1989–1996</div>
+        <div class="era-title">The Guitar Returns<br><span style="color:#27ae60;">The Renaissance Period</span></div>
+        <div class="era-desc">Liberated from the synthesizer excess, Rush rediscovered guitar-driven music with the energy of a band who had been away from it for years. Some of the most viscerally exciting work of their career.</div>
+      </div>
+    </div>
+    <div class="albums-grid">
+
+      <!-- PRESTO -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1989 &nbsp;·&nbsp; Album No. 15</div>
+            <div class="album-title">Presto</div>
+            <div class="album-tags">
+              <span class="tag">Guitar Return</span>
+              <span class="tag">Melodic</span>
+              <span class="tag">Understated</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★½</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">The transition album. Presto pulls back from the synthesizer saturation but doesn't fully commit to guitar either — it occupies a middle ground that some find too restrained. The production by Rupert Hine is polished but somewhat anonymous. Yet the songs are consistently good, and Peart's lyrics take a more humanistic, introspective turn that they'd sustain for the rest of their career. The rabbit imagery (magic, illusion, transformation) runs throughout. "Show Don't Tell" is a statement of new simplicity. "Available Light" is quietly devastating.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Show Don't Tell — manifesto of the new era</li>
+                <li>Chain Lightning — muscular rocker</li>
+                <li>The Pass ★ — about suicide prevention, deeply felt</li>
+                <li>Superconductor — satirical pop culture commentary</li>
+                <li>Available Light — tender, genuinely moving</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROLL THE BONES -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1991 &nbsp;·&nbsp; Album No. 16</div>
+            <div class="album-title">Roll the Bones</div>
+            <div class="album-tags">
+              <span class="tag">Hard Rock</span>
+              <span class="tag">Philosophical</span>
+              <span class="tag">Energetic</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★½</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">A burst of energy and renewed purpose. Roll the Bones finds the band genuinely excited again, the guitar more prominent, the tempos up, the mood confident. The theme — chance, fate, and the randomness of existence — gives Peart material to work with philosophically. The title track's rap section (yes, a rap section — delivered by an animated skeleton in the music video) is audacious and surprisingly not terrible. "Dreamline" is an exhilarating opener. The album doesn't hit the heights of the late-70s or Moving Pictures, but it's a lean, fun, and enthusiastically played record.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Dreamline ★ — exhilarating, one of their finest openers</li>
+                <li>Bravado — majestic and reflective</li>
+                <li>Roll the Bones — title track, controversial rap section</li>
+                <li>Ghost of a Chance — romantic and direct</li>
+                <li>You Bet Your Life — muscular closer</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COUNTERPARTS -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1993 &nbsp;·&nbsp; Album No. 17</div>
+            <div class="album-title">Counterparts</div>
+            <div class="album-tags">
+              <span class="tag gold">Underrated</span>
+              <span class="tag">Heavy</span>
+              <span class="tag">Grunge Adjacent</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">The heaviest Rush album since the late 1970s, and an under-appreciated gem. Produced by Peter Collins, Counterparts caught the band responding to the early 90s guitar-heavy climate without pandering to it. Lifeson's playing is detuned, crunching, and central in a way it hadn't been since Moving Pictures. "Animate" is explicitly about the masculine/feminine dualities within a person. The album is thematically about duality and opposition — in nature, in relationships, in the self. "Leave That Thing Alone" is a stunning instrumental. The mix is Geddy's bass right up front, warm and massive.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Animate — explores gender and duality</li>
+                <li>Stick It Out ★ — crushing riff, one of their heaviest</li>
+                <li>Cold Fire — emotional centerpiece</li>
+                <li>Nobody's Hero — on quiet heroism and AIDS loss</li>
+                <li>Leave That Thing Alone ★ — virtuosic instrumental</li>
+                <li>Double Agent — experimental and dark</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEST FOR ECHO -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">1996 &nbsp;·&nbsp; Album No. 18</div>
+            <div class="album-title">Test for Echo</div>
+            <div class="album-tags">
+              <span class="tag">Hard Rock</span>
+              <span class="tag">Melancholic</span>
+              <span class="tag">Pre-Hiatus</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">A solid if somewhat understated album, Test for Echo would prove to be Rush's last studio recording for six years — a hiatus driven by devastating personal tragedy. In 1997, Neil Peart lost his daughter Selena in a car accident, and months later his wife Jackie to cancer. He effectively disappeared for nearly five years, riding his motorcycle across North America trying to process the grief. Test for Echo doesn't foreshadow any of this, but it does have a slightly valedictory quality in hindsight. "Driven" is a propulsive highlight. The production is very 1996 alternative rock.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Test for Echo — rhythmically compelling title track</li>
+                <li>Driven — energetic and hard-hitting</li>
+                <li>Half the World — political, observational</li>
+                <li>The Color of Right</li>
+                <li>Virtuality — prescient internet-age reflection</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// The Silence That Followed</div>
+              <p class="album-text">After the Test for Echo tour, Rush went dark. The world assumed they had quietly broken up. Six years of silence followed. When they returned, everything had changed — and yet it felt like a homecoming.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ERA 6: LATE PERIOD
+  ═══════════════════════════════════════════════ -->
+  <section id="era6" class="era-block reveal">
+    <div class="era-header">
+      <div class="era-number">VI</div>
+      <div class="era-info">
+        <div class="era-label">// Era Six · 2002–2012</div>
+        <div class="era-title">The Final Chapters<br><span style="color:#d4a017;">Wisdom & Gratitude</span></div>
+        <div class="era-desc">After six years of silence shaped by tragedy, Rush returned with a deeper emotional register, a re-embrace of their full range, and a profound sense of gratitude for every show played together.</div>
+      </div>
+    </div>
+    <div class="albums-grid">
+
+      <!-- VAPOR TRAILS -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">2002 &nbsp;·&nbsp; Album No. 19</div>
+            <div class="album-title">Vapor Trails</div>
+            <div class="album-tags">
+              <span class="tag gold">Return</span>
+              <span class="tag">Dense</span>
+              <span class="tag">Emotional</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★½</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">Rush's return from the wilderness is a deeply personal album — Peart's lyrics process grief, survival, and the rediscovery of purpose with a raw sincerity that's quite unlike his earlier philosophical posturing. The music is guitar-heavy, almost relentlessly energetic, as if the band needed to prove they were still alive. The original mix was notoriously over-compressed and fatiguing; the 2013 remix (Vapor Trails Remixed) dramatically improved the listening experience and is the recommended version. Despite production challenges, the emotional core is undeniable. "Ghost Rider" references Peart's motorcycle journey. "One Little Victory" is a triumphant declaration of survival.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>One Little Victory ★ — triumphant return statement</li>
+                <li>Ceiling Unlimited — complex and layered</li>
+                <li>Ghost Rider — Peart's journey made song</li>
+                <li>Peaceable Kingdom — searching for calm</li>
+                <li>Out of the Cradle — gentle, philosophical</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// Listen To</div>
+              <p class="album-text">Seek out the <strong>2013 Vapor Trails Remixed</strong> version. The original 2002 mix is genuinely fatiguing. The remix opens the soundstage considerably and reveals the album Rush actually made.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SNAKES AND ARROWS -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">2007 &nbsp;·&nbsp; Album No. 20</div>
+            <div class="album-title">Snakes & Arrows</div>
+            <div class="album-tags">
+              <span class="tag">Hard Rock</span>
+              <span class="tag">Confident</span>
+              <span class="tag">Acoustic</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★½</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">Produced by Nick Raskulinecz (who'd work with Foo Fighters and Alice in Chains), Snakes & Arrows is a confident, well-crafted return to guitar-centric hard rock. Peart's lyrics examine religion, faith, doubt, and fundamentalism with characteristic thoughtfulness. Three instrumentals give Lifeson space to breathe — his acoustic playing is a particular highlight. The album sounds excellent and is consistently enjoyable, if not revelatory. It was supported by a major world tour documented in the concert film <em>Snakes & Arrows Live</em>.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Far Cry ★ — energetic opener, strong lead single</li>
+                <li>Armor and Sword — on moral complexity</li>
+                <li>The Larger Bowl — global inequality meditation</li>
+                <li>Faithless — Peart's humanism vs. religion</li>
+                <li>Hope — beautiful solo acoustic piece by Lifeson</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLOCKWORK ANGELS -->
+      <div class="album-card">
+        <div class="album-card-header">
+          <div class="album-meta">
+            <div class="album-year">2012 &nbsp;·&nbsp; Album No. 21 (Final)</div>
+            <div class="album-title">Clockwork Angels</div>
+            <div class="album-tags">
+              <span class="tag gold">Masterpiece</span>
+              <span class="tag">Steampunk Concept</span>
+              <span class="tag">Heavy</span>
+              <span class="tag">Final Statement</span>
+            </div>
+          </div>
+          <div class="album-card-header-actions">
+            <div class="album-rating">
+              <div class="rating-label">Essential</div>
+              <div class="rating-value">★★★★★</div>
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Explore ↓</button>
+          </div>
+        </div>
+        <div class="album-body">
+          <div class="album-body-inner">
+            <div>
+              <div class="album-section-label">// Overview</div>
+              <p class="album-text">Rush's final studio album is also among their finest — a triumphant, sweeping concept record set in a steampunk universe and accompanied by a full novel written by Kevin J. Anderson based on Peart's story. The protagonist is a young man who escapes his ordered world in search of adventure, meaning, and purpose — only to find that what he was looking for was present in life's ordinary moments all along. It's a profound meditation on ambition, wonder, and acceptance that only makes complete sense knowing it came at the end of a 40-year journey. Clockwork Angels is the heaviest and most melodically rich Rush album in decades — orchestrated with string sections, propelled by massive riffs, and elevated by genuinely powerful songwriting. An extraordinary farewell.</p>
+            </div>
+            <div>
+              <div class="album-section-label">// Key Tracks</div>
+              <ul class="key-tracks">
+                <li>Caravan — thunderous opener (a companion to BU2B)</li>
+                <li>BU2B — "Brought Up to Believe," biting and complex</li>
+                <li>Clockwork Angels ★ — majestic, cinematic centrepiece</li>
+                <li>The Anarchist — furious and driven</li>
+                <li>Headlong Flight ★ — career-survey epic, "I wish that I could live it all again"</li>
+                <li>The Garden ★ — devastating and beautiful closer</li>
+              </ul>
+              <div class="album-section-label" style="margin-top:20px;">// The Perfect Ending</div>
+              <p class="album-text">"The Garden" closes the album — and the band's recording career — with an acceptance of mortality and an embrace of what has been. "The measure of a life is a measure of love and respect / So hard to earn, so easily burned." It is impossible to hear it now without emotion. Rush never made another studio album after Clockwork Angels. Peart died on January 7, 2020.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── LEGACY ─── -->
+  <section id="legacy" class="legacy-section reveal">
+    <div class="legacy-title">THE LEGACY</div>
+    <p class="legacy-quote">"I don't think we ever tried to be anything other than what we were. And what we were changed over time, because we changed over time. That seemed honest to us."</p>
+    <p class="legacy-attribution">— Geddy Lee</p>
+
+    <div class="legacy-grid" style="margin-top:60px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; text-align:left; max-width:900px; margin-left:auto; margin-right:auto;">
+      <div style="border:1px solid rgba(192,57,43,0.2); padding:24px; background:var(--dark2);">
+        <div class="album-section-label" style="margin-bottom:10px;">// Inducted</div>
+        <p style="font-family:'Orbitron',sans-serif;font-size:1rem;color:var(--cream);margin-bottom:8px;">Rock & Roll Hall of Fame</p>
+        <p style="font-size:0.85rem;color:var(--text-dim);">2013 — after years of fan campaigns and baffling omissions. One of the most celebrated inductions in the institution's history.</p>
+      </div>
+      <div style="border:1px solid rgba(192,57,43,0.2); padding:24px; background:var(--dark2);">
+        <div class="album-section-label" style="margin-bottom:10px;">// Influence</div>
+        <p style="font-family:'Orbitron',sans-serif;font-size:1rem;color:var(--cream);margin-bottom:8px;">A Generation of Bands</p>
+        <p style="font-size:0.85rem;color:var(--text-dim);">Dream Theater, Tool, Primus, Smashing Pumpkins, Foo Fighters, Radiohead — all cite Rush as a foundational influence. Billy Corgan called Moving Pictures "the perfect rock album."</p>
+      </div>
+      <div style="border:1px solid rgba(192,57,43,0.2); padding:24px; background:var(--dark2);">
+        <div class="album-section-label" style="margin-bottom:10px;">// The End</div>
+        <p style="font-family:'Orbitron',sans-serif;font-size:1rem;color:var(--cream);margin-bottom:8px;">2015 — R40 Live Tour</p>
+        <p style="font-size:0.85rem;color:var(--text-dim);">The 40th anniversary tour was their final. Peart's arthritis made continued touring impossible. He passed away quietly in January 2020 from glioblastoma — brain cancer — diagnosed three years prior.</p>
+      </div>
+    </div>
+
+    <div class="legacy-start-box" style="margin-top:60px; max-width:720px; margin-left:auto; margin-right:auto; text-align:left; padding:32px; border:1px solid rgba(212,160,23,0.2); background:linear-gradient(135deg,var(--dark2),var(--dark3));">
+      <div class="album-section-label" style="margin-bottom:16px;">// Where to Start</div>
+      <p style="font-size:0.95rem;color:var(--text);margin-bottom:12px;"><strong style="color:var(--cream);">Complete beginner?</strong> Start with <em>Moving Pictures</em> (1981). Then <em>2112</em>. Then <em>Permanent Waves</em>. Then let curiosity guide you backward and forward from there.</p>
+      <p style="font-size:0.95rem;color:var(--text);margin-bottom:12px;"><strong style="color:var(--cream);">Like heavy prog?</strong> Go to <em>Hemispheres</em> and <em>Farewell to Kings</em> first, then all the way to <em>Clockwork Angels</em>.</p>
+      <p style="font-size:0.95rem;color:var(--text);margin-bottom:12px;"><strong style="color:var(--cream);">Curious about the synth era?</strong> Begin with <em>Signals</em> (1982) — it's the warmest entry point, still muscular, not yet fully submerged.</p>
+      <p style="font-size:0.95rem;color:var(--text);"><strong style="color:var(--cream);">Want the final word?</strong> Listen to <em>Clockwork Angels</em> (2012) — it contains everything Rush ever was, made with a lifetime of skill and a full heart.</p>
+    </div>
+  </section>
+
+</div><!-- /main-container -->
+
+<footer class="footer">
+  <p>RUSH — 1968 to 2015 · Geddy Lee · Alex Lifeson · Neil Peart</p>
+  <p style="margin-top:6px; font-size:0.5rem; letter-spacing:0.15em; color:rgba(255,255,255,0.15);">
+    "We are planets to each other / drifting in our orbits / to a brief eclipse." — Neil Peart
+  </p>
+</footer>
+
+</div><!-- /content -->
+
+<script>
+// ─── STARFIELD
+(function() {
+  const sf = document.getElementById('starfield');
+  const count = 180;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.2 + 0.3;
+    s.style.cssText = `
+      width:${size}px;height:${size}px;
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      animation-duration:${Math.random()*4+2}s;
+      animation-delay:${Math.random()*6}s;
+    `;
+    sf.appendChild(s);
+  }
+})();
+
+// ─── SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── CARD TOGGLE
+function toggleCard(btn) {
+  const card = btn.closest('.album-card');
+  const body = card.querySelector('.album-body');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? 'Explore ↓' : 'Close ↑';
+}
+
+// ─── NAV ACTIVE STATE
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-era');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
